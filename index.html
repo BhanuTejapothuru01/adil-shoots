@@ -51,6 +51,75 @@
     }
   </script>
   <style>
+    /* Cinematic Loader Styles */
+    #page-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background-color: #050505;
+      transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.45s;
+      will-change: opacity, transform;
+    }
+
+    #page-loader.loaded {
+      opacity: 0;
+      transform: scale(1.03);
+      pointer-events: none;
+      visibility: hidden;
+    }
+
+    .loader-ring-outer {
+      border: 2px solid transparent;
+      border-top-color: #FFB800;
+      border-right-color: rgba(255, 184, 0, 0.3);
+      animation: spinOuter 1.2s linear infinite;
+    }
+
+    .loader-ring-inner {
+      border: 2px solid transparent;
+      border-bottom-color: #FF8A00;
+      border-left-color: rgba(255, 138, 0, 0.25);
+      animation: spinInner 0.9s linear infinite reverse;
+    }
+
+    @keyframes spinOuter {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes spinInner {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.4; transform: scale(0.96); }
+      50% { opacity: 0.9; transform: scale(1.04); }
+    }
+
+    .pulse-glow {
+      animation: pulseGlow 2s ease-in-out infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #page-loader {
+        transition: opacity 0.2s ease;
+        transform: none !important;
+      }
+      .loader-ring-outer {
+        animation-duration: 4s !important;
+      }
+      .loader-ring-inner {
+        animation-duration: 3s !important;
+      }
+      .pulse-glow {
+        animation: none !important;
+        opacity: 0.7;
+      }
+    }
+
     /* Fixed background layer requirement - works smoothly across desktop & mobile aspect ratios */
     .bg-fixed-canvas {
       position: fixed;
@@ -365,6 +434,37 @@
 
 <body
   class="bg-brandBlack text-brandSilver font-body antialiased selection:bg-brandGold selection:text-brandBlack overflow-x-hidden min-h-screen">
+  <!-- CINEMATIC PAGE LOADER -->
+  <div id="page-loader" aria-live="polite" aria-busy="true">
+    <progress aria-label="Loading AX Shoots portfolio" class="sr-only"></progress>
+    <div class="relative flex items-center justify-center mb-6">
+      <!-- Outer Ring -->
+      <div class="loader-ring-outer w-20 h-20 sm:w-24 sm:h-24 rounded-full"></div>
+      <!-- Inner Ring -->
+      <div class="loader-ring-inner absolute w-14 h-14 sm:w-16 sm:h-16 rounded-full"></div>
+      <!-- Center Emblem -->
+      <div class="absolute w-10 h-10 sm:w-12 sm:h-12 rounded-lg bg-black/80 border border-brandGold/60 p-1 flex items-center justify-center shadow-[0_0_20px_rgba(255,184,0,0.4)]">
+        <img src="./assets/favicon.png" alt="AX Shoots" class="w-full h-full object-contain" />
+      </div>
+      <!-- Ambient Glow -->
+      <div class="absolute -inset-4 bg-brandGold/20 blur-xl rounded-full pulse-glow -z-10"></div>
+    </div>
+    <div class="text-center px-4">
+      <div class="font-heading italic uppercase text-xl sm:text-2xl text-brandGold tracking-widest font-extrabold mb-1">
+        AX SHOOTS
+      </div>
+      <div class="flex items-center justify-center gap-2 mb-3">
+        <span id="loader-percent" class="font-mono text-sm sm:text-base font-bold text-brandSilver">0%</span>
+        <span class="text-brandGold font-mono text-xs">•</span>
+        <span id="loader-status" class="font-mono text-xs text-brandSmoke/80 uppercase tracking-widest">LOADING TIMELINE...</span>
+      </div>
+      <!-- Loader Progress Track -->
+      <div class="w-48 sm:w-64 h-1.5 bg-black/80 border border-brandLine/40 rounded-full overflow-hidden mx-auto shadow-inner">
+        <div id="loader-bar" class="h-full bg-gradient-to-r from-brandAmber via-brandGold to-brandSilver transition-all duration-150 ease-out" style="width: 0%"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- FIXED IMMERSIVE BACKGROUND LAYER (RESPONSIVE DESKTOP & MOBILE RATIO) -->
   <picture class="bg-fixed-canvas">
     <source media="(max-width: 768px)" srcset="./assets/background-mobile.jpg" />
@@ -1319,6 +1419,60 @@
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') closeReelModal();
     });
+
+    // Cinematic Loader Progress Animation
+    (function initLoader() {
+      const loader = document.getElementById('page-loader');
+      const percentEl = document.getElementById('loader-percent');
+      const barEl = document.getElementById('loader-bar');
+      const statusEl = document.getElementById('loader-status');
+
+      if (!loader) return;
+
+      let currentPercent = 0;
+      const statusStages = [
+        { at: 15, text: 'LOADING TIMELINE...' },
+        { at: 40, text: 'BUFFERING 4K REELS...' },
+        { at: 70, text: 'SYNCING AUDIO CHANNELS...' },
+        { at: 90, text: 'TUNING RETENTION...' },
+        { at: 100, text: 'READY' }
+      ];
+
+      const interval = setInterval(() => {
+        if (currentPercent < 90) {
+          currentPercent += Math.floor(Math.random() * 10) + 5;
+          if (currentPercent > 90) currentPercent = 90;
+          updateProgress(currentPercent);
+        }
+      }, 40);
+
+      function updateProgress(val) {
+        if (percentEl) percentEl.textContent = val + '%';
+        if (barEl) barEl.style.width = val + '%';
+        const match = statusStages.filter(s => val >= s.at).pop();
+        if (match && statusEl) statusEl.textContent = match.text;
+      }
+
+      function finishLoader() {
+        clearInterval(interval);
+        updateProgress(100);
+        setTimeout(() => {
+          loader.classList.add('loaded');
+          loader.setAttribute('aria-busy', 'false');
+          setTimeout(() => {
+            if (loader.parentNode) loader.parentNode.removeChild(loader);
+          }, 500);
+        }, 120);
+      }
+
+      if (document.readyState === 'complete') {
+        finishLoader();
+      } else {
+        window.addEventListener('load', finishLoader);
+        // Fallback safety timeout so user is never blocked
+        setTimeout(finishLoader, 1500);
+      }
+    })();
   </script>
 </body>
 
