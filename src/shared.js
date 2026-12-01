@@ -8,6 +8,7 @@
 export class SoundAndHapticEngine {
   constructor() {
     this.audioCtx = null;
+    this.lastHoverTime = 0;
   }
 
   initAudio() {
@@ -22,80 +23,99 @@ export class SoundAndHapticEngine {
     }
   }
 
-  vibrate(ms = 10) {
+  vibrate(pattern = 10) {
     if (typeof navigator !== 'undefined' && 'vibrate' in navigator) {
-      try { navigator.vibrate(ms); } catch (e) { }
+      try { navigator.vibrate(pattern); } catch (e) { }
     }
   }
 
   playHover() {
-    this.vibrate(6);
+    const nowMs = Date.now();
+    if (nowMs - this.lastHoverTime < 50) return;
+    this.lastHoverTime = nowMs;
+    this.vibrate([8]);
+    this.initAudio();
     if (!this.audioCtx) return;
     try {
       const now = this.audioCtx.currentTime;
       const osc = this.audioCtx.createOscillator();
       const gain = this.audioCtx.createGain();
       osc.type = 'sine';
-      osc.frequency.setValueAtTime(320, now);
-      osc.frequency.exponentialRampToValueAtTime(540, now + 0.04);
-      gain.gain.setValueAtTime(0.015, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+      osc.frequency.setValueAtTime(1100, now);
+      osc.frequency.exponentialRampToValueAtTime(700, now + 0.03);
+      gain.gain.setValueAtTime(0.04, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.03);
       osc.connect(gain);
       gain.connect(this.audioCtx.destination);
       osc.start(now);
-      osc.stop(now + 0.04);
+      osc.stop(now + 0.03);
     } catch (e) { }
   }
 
   playClick() {
-    this.vibrate(14);
+    this.vibrate([22]);
+    this.initAudio();
     if (!this.audioCtx) return;
     try {
       const now = this.audioCtx.currentTime;
       const osc = this.audioCtx.createOscillator();
       const gain = this.audioCtx.createGain();
       osc.type = 'triangle';
-      osc.frequency.setValueAtTime(140, now);
-      osc.frequency.exponentialRampToValueAtTime(45, now + 0.08);
-      gain.gain.setValueAtTime(0.05, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+      osc.frequency.setValueAtTime(540, now);
+      osc.frequency.exponentialRampToValueAtTime(160, now + 0.05);
+      gain.gain.setValueAtTime(0.12, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
       osc.connect(gain);
       gain.connect(this.audioCtx.destination);
       osc.start(now);
-      osc.stop(now + 0.08);
+      osc.stop(now + 0.05);
     } catch (e) { }
   }
 
   playReelOpen() {
-    this.vibrate([15, 25, 20]);
+    this.vibrate([45, 25, 65]);
+    this.initAudio();
     if (!this.audioCtx) return;
     try {
       const now = this.audioCtx.currentTime;
-      const osc = this.audioCtx.createOscillator();
-      const gain = this.audioCtx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(110, now);
-      osc.frequency.exponentialRampToValueAtTime(42, now + 0.25);
-      gain.gain.setValueAtTime(0.14, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
-      osc.connect(gain);
-      gain.connect(this.audioCtx.destination);
-      osc.start(now);
-      osc.stop(now + 0.28);
+      const sub = this.audioCtx.createOscillator();
+      const subGain = this.audioCtx.createGain();
+      sub.type = 'sine';
+      sub.frequency.setValueAtTime(120, now);
+      sub.frequency.exponentialRampToValueAtTime(32, now + 0.38);
+      subGain.gain.setValueAtTime(0.35, now);
+      subGain.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
+      sub.connect(subGain);
+      subGain.connect(this.audioCtx.destination);
+      sub.start(now);
+      sub.stop(now + 0.4);
+
+      const snap = this.audioCtx.createOscillator();
+      const snapGain = this.audioCtx.createGain();
+      snap.type = 'triangle';
+      snap.frequency.setValueAtTime(2200, now);
+      snap.frequency.exponentialRampToValueAtTime(400, now + 0.12);
+      snapGain.gain.setValueAtTime(0.1, now);
+      snapGain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+      snap.connect(snapGain);
+      snapGain.connect(this.audioCtx.destination);
+      snap.start(now);
+      snap.stop(now + 0.12);
     } catch (e) { }
   }
 
   playClose() {
-    this.vibrate(8);
+    this.vibrate([15]);
+    this.initAudio();
     if (!this.audioCtx) return;
     try {
       const now = this.audioCtx.currentTime;
       const osc = this.audioCtx.createOscillator();
       const gain = this.audioCtx.createGain();
       osc.type = 'sine';
-      osc.frequency.setValueAtTime(300, now);
-      osc.frequency.exponentialRampToValueAtTime(140, now + 0.06);
-      gain.gain.setValueAtTime(0.03, now);
+      osc.frequency.setValueAtTime(500, now);
+      osc.frequency.exponentialRampToValueAtTime(220, now + 0.06);
+      gain.gain.setValueAtTime(0.07, now);
       gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
       osc.connect(gain);
       gain.connect(this.audioCtx.destination);
@@ -299,12 +319,96 @@ export function bindInteractiveSFX() {
   });
 }
 
+export function initLazyAndAutoplayVideos() {
+  const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function syncReducedMotion(prefersReducedMotion) {
+    for (const video of document.querySelectorAll('video[autoplay], video[data-autoplay]')) {
+      if (prefersReducedMotion) {
+        video.removeAttribute('autoplay');
+        video.pause();
+      } else if (!video.hasAttribute('loading') || Object.hasOwn(HTMLMediaElement.prototype, 'loading')) {
+        video.setAttribute('autoplay', '');
+        video.play().catch(() => { });
+      }
+    }
+  }
+
+  syncReducedMotion(reducedMotionQuery.matches);
+  reducedMotionQuery.addEventListener('change', (event) => {
+    syncReducedMotion(event.matches);
+  });
+
+  // Fallback for browsers without native <video loading="lazy"> support
+  const supportsLazyMedia = Object.hasOwn(HTMLMediaElement.prototype, 'loading');
+  if (!supportsLazyMedia) {
+    const lazyMediaElements = document.querySelectorAll('video[loading="lazy"]');
+    if (lazyMediaElements.length > 0) {
+      const mediaObserver = new IntersectionObserver(
+        (entries, observer) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            const media = entry.target;
+
+            if (media.dataset.poster) {
+              media.poster = media.dataset.poster;
+              delete media.dataset.poster;
+            }
+            if (media.dataset.preload) {
+              media.preload = media.dataset.preload;
+              delete media.dataset.preload;
+            }
+            if (media.dataset.src) {
+              media.src = media.dataset.src;
+              delete media.dataset.src;
+            }
+            for (const source of media.querySelectorAll('source[data-src]')) {
+              source.src = source.dataset.src;
+              delete source.dataset.src;
+            }
+
+            media.load();
+            if (media.dataset.autoplay && !reducedMotionQuery.matches) {
+              media.setAttribute('autoplay', '');
+              media.play().catch(() => { });
+            }
+            observer.unobserve(media);
+          }
+        },
+        { rootMargin: '250px 0px' }
+      );
+
+      for (const media of lazyMediaElements) {
+        if (media.hasAttribute('autoplay')) {
+          media.dataset.autoplay = '1';
+          media.removeAttribute('autoplay');
+          media.pause();
+        }
+        if (media.hasAttribute('poster')) {
+          media.dataset.poster = media.getAttribute('poster');
+          media.removeAttribute('poster');
+        }
+        if (media.hasAttribute('preload') && media.getAttribute('preload') !== 'none') {
+          media.dataset.preload = media.getAttribute('preload');
+        }
+        for (const source of media.querySelectorAll('source[src]')) {
+          source.dataset.src = source.getAttribute('src');
+          source.removeAttribute('src');
+        }
+        media.preload = 'none';
+        mediaObserver.observe(media);
+      }
+    }
+  }
+}
+
 export function bootstrapAXShoots(loaderStages) {
   initLoader(loaderStages);
 
   const onReady = () => {
     bindInteractiveSFX();
     initNavigationDrawer();
+    initLazyAndAutoplayVideos();
   };
 
   if (document.readyState === 'loading') {
