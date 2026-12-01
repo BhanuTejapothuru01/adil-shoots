@@ -18,6 +18,9 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800&amp;family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&amp;display=swap"
     rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="./src/shared.css" />
   <!-- Tailwind CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -405,10 +408,24 @@
             AX <span class="text-brandGold">SHOOTS</span>
           </span>
         </a>
-        <!-- Return Home CTA -->
-        <a href="./index.html" class="btn-skew text-xs sm:text-sm px-4 sm:px-5 py-2 rounded-full">
-          HOME
-        </a>
+        <!-- Links & Navigation Drawer Toggle -->
+        <div class="flex items-center gap-2 sm:gap-4">
+          <div class="hidden md:flex items-center gap-2">
+            <a class="nav-link min-h-[40px] px-3.5 flex items-center text-sm font-semibold uppercase tracking-wider text-brandSilver/85 hover:text-brandGold transition-colors"
+              href="./index.html">Home</a>
+            <a class="nav-link min-h-[40px] px-3.5 flex items-center text-sm font-semibold uppercase tracking-wider text-brandSilver/85 hover:text-brandGold transition-colors"
+              href="./work.html">Work</a>
+            <a class="nav-link min-h-[40px] px-3.5 flex items-center text-sm font-semibold uppercase tracking-wider text-brandSilver/85 hover:text-brandGold transition-colors"
+              href="./services.html">Services</a>
+            <a class="nav-link min-h-[40px] px-3.5 flex items-center text-sm font-semibold uppercase tracking-wider text-brandSilver/85 hover:text-brandGold transition-colors"
+              href="./contact.html">Contact</a>
+          </div>
+          <button id="nav-drawer-open" type="button" aria-label="Toggle Navigation Menu" aria-expanded="false"
+            aria-controls="nav-drawer"
+            class="w-10 h-10 rounded-lg bg-black/70 hover:bg-brandGold/20 flex items-center justify-center text-brandGold hover:text-white transition-all cursor-pointer shrink-0 border border-brandLine/60 hover:border-brandGold">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
       </nav>
     </header>
 
@@ -646,6 +663,100 @@
         setTimeout(finishLoader, 1600);
       }
     })();
+  </script>
+
+  <!-- SLIDE-IN NAVIGATION DRAWER (<dialog>) -->
+  <dialog id="nav-drawer" class="Drawer" aria-label="Navigation Drawer">
+    <div class="Drawer-scroller">
+      <aside class="Drawer-sheet">
+        <div class="p-6 sm:p-8 flex flex-col gap-6">
+          <div class="flex items-center justify-between pb-4 border-b border-brandLine/30">
+            <a href="./index.html" class="flex items-center gap-2 font-heading italic text-2xl font-extrabold tracking-wider">
+              <img src="./assets/favicon.png" alt="AX Shoots" class="w-7 h-7 rounded bg-black/70 border border-brandGold/40 p-0.5" />
+              <span class="text-brandSilver">AX</span><span class="text-brandGold">SHOOTS</span>
+            </a>
+            <button id="nav-drawer-close" type="button" autofocus aria-label="Close Menu"
+              class="w-10 h-10 -skew-x-12 bg-black/80 hover:bg-brandGold text-brandSilver hover:text-brandBlack rounded flex items-center justify-center transition-all cursor-pointer border border-brandLine/50 hover:border-brandGold">
+              <span class="material-symbols-outlined inline-block skew-x-12 text-[20px]" aria-hidden="true">close</span>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2 px-3.5 py-1.5 rounded bg-brandGold/10 border border-brandGold/30 w-fit">
+            <span class="w-2 h-2 rounded-full bg-brandGold animate-pulse"></span>
+            <span class="font-mono text-xs uppercase tracking-wider text-brandGold font-bold">Accepting Monthly Retainers</span>
+          </div>
+
+          <nav aria-label="Sidebar Navigation" class="flex flex-col gap-2">
+            <a class="drawer-nav-link flex items-center justify-between px-4 py-3 rounded-lg text-brandSmoke hover:text-brandSilver hover:bg-white/5 font-heading italic text-xl uppercase tracking-wider"
+              href="./index.html">
+              <span>01 // Home &amp; Overview</span>
+              <span class="material-symbols-outlined text-[18px] text-brandGold" aria-hidden="true">arrow_forward</span>
+            </a>
+            <a class="drawer-nav-link flex items-center justify-between px-4 py-3 rounded-lg text-brandSmoke hover:text-brandSilver hover:bg-white/5 font-heading italic text-xl uppercase tracking-wider"
+              href="./work.html">
+              <span>02 // Selected Work</span>
+              <span class="font-mono text-xs font-bold bg-brandGold text-brandBlack px-2 py-0.5 rounded -skew-x-12 inline-block">
+                <span class="inline-block skew-x-12">06</span>
+              </span>
+            </a>
+            <a class="drawer-nav-link flex items-center justify-between px-4 py-3 rounded-lg text-brandSmoke hover:text-brandSilver hover:bg-white/5 font-heading italic text-xl uppercase tracking-wider"
+              href="./services.html">
+              <span>03 // Services &amp; Packages</span>
+              <span class="material-symbols-outlined text-[18px] text-brandGold" aria-hidden="true">arrow_forward</span>
+            </a>
+            <a class="drawer-nav-link flex items-center justify-between px-4 py-3 rounded-lg text-brandSmoke hover:text-brandSilver hover:bg-white/5 font-heading italic text-xl uppercase tracking-wider"
+              href="./contact.html">
+              <span>04 // Contact &amp; Bookings</span>
+              <span class="material-symbols-outlined text-[18px] text-brandGold" aria-hidden="true">arrow_forward</span>
+            </a>
+          </nav>
+
+          <div class="bg-black/70 border border-brandLine/30 rounded-xl p-4 flex flex-col gap-2.5">
+            <div class="flex items-center justify-between text-xs font-mono">
+              <span class="text-brandSmoke uppercase tracking-wider">Turnaround</span>
+              <span class="text-brandSilver font-bold">24 – 48 Hours</span>
+            </div>
+            <div class="w-full h-px bg-brandLine/25"></div>
+            <div class="flex items-center justify-between text-xs font-mono">
+              <span class="text-brandSmoke uppercase tracking-wider">Format Specs</span>
+              <span class="text-brandGold font-bold">4K / 60fps / ProRes</span>
+            </div>
+          </div>
+
+          <a class="btn-skew w-full py-3.5 text-center bg-gradient-to-r from-brandGold to-brandAmber text-brandBlack font-heading italic text-lg uppercase font-extrabold shadow-lg"
+            href="https://wa.me/919951016644" target="_blank" rel="noopener noreferrer">
+            <span>
+              <span>HIRE ME / SEND FOOTAGE</span>
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bolt</span>
+            </span>
+          </a>
+        </div>
+
+        <div class="p-6 sm:p-8 border-t border-brandLine/25 bg-black/80 flex flex-col gap-3">
+          <div class="flex items-center justify-between text-xs font-mono text-brandSmoke">
+            <span class="uppercase tracking-wider">Direct Email</span>
+            <a class="text-brandGold hover:underline" href="mailto:axshoots01@gmail.com">axshoots01@gmail.com</a>
+          </div>
+          <div class="flex items-center gap-2 pt-1">
+            <a class="flex-1 py-2 rounded bg-white/5 hover:bg-[#25D366]/20 text-brandSilver hover:text-[#25D366] transition-colors text-center font-mono text-xs uppercase font-bold border border-brandLine/25"
+              href="https://wa.me/919951016644" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a class="flex-1 py-2 rounded bg-white/5 hover:bg-brandGold/20 text-brandSilver hover:text-brandGold transition-colors text-center font-mono text-xs uppercase font-bold border border-brandLine/25"
+              href="https://www.instagram.com/ax.shoots_1?evlk=MXNhcThvaWNkZXBnbA==" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a class="flex-1 py-2 rounded bg-white/5 hover:bg-brandGold/20 text-brandSilver hover:text-brandGold transition-colors text-center font-mono text-xs uppercase font-bold border border-brandLine/25"
+              href="mailto:axshoots01@gmail.com">Email</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </dialog>
+
+  <script type="module">
+    import { initNavigationDrawer } from './src/shared.js';
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initNavigationDrawer);
+    } else {
+      initNavigationDrawer();
+    }
   </script>
 </body>
 
