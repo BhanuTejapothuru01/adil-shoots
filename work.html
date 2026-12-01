@@ -184,205 +184,124 @@
           <div class="flex flex-wrap items-center gap-2 sm:gap-3 mb-8 sm:mb-10" id="filter-bar">
             <button
               class="filter-btn min-h-[40px] px-4 py-2 rounded-lg text-xs sm:text-sm font-bold uppercase tracking-wider bg-gradient-to-r from-brandGold to-brandAmber text-brandBlack transition-all cursor-pointer shadow-md"
-              data-filter="all" type="button">All</button>
+              data-filter="all" type="button">All (04)</button>
             <button
               class="filter-btn min-h-[40px] px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold uppercase tracking-wider bg-black/70 border border-brandLine/30 text-brandSmoke hover:text-brandGold hover:border-brandGold/60 transition-all cursor-pointer"
-              data-filter="long-form" type="button">Long-form</button>
+              data-filter="hooks" type="button">Viral Hooks</button>
             <button
               class="filter-btn min-h-[40px] px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold uppercase tracking-wider bg-black/70 border border-brandLine/30 text-brandSmoke hover:text-brandGold hover:border-brandGold/60 transition-all cursor-pointer"
-              data-filter="shorts" type="button">Shorts / Reel</button>
+              data-filter="vfx" type="button">VFX &amp; Grade</button>
             <button
               class="filter-btn min-h-[40px] px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold uppercase tracking-wider bg-black/70 border border-brandLine/30 text-brandSmoke hover:text-brandGold hover:border-brandGold/60 transition-all cursor-pointer"
-              data-filter="tech" type="button">Tech &amp; Aesthetic</button>
-            <button
-              class="filter-btn min-h-[40px] px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold uppercase tracking-wider bg-black/70 border border-brandLine/30 text-brandSmoke hover:text-brandGold hover:border-brandGold/60 transition-all cursor-pointer"
-              data-filter="documentary" type="button">Documentary</button>
+              data-filter="cinematic" type="button">Cinematic</button>
           </div>
 
-          <!-- Projects Grid -->
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10" id="projects-grid">
-            <!-- Card 1 -->
+          <!-- Projects Grid (4 Real Cloudinary Reels) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10" id="projects-grid">
+            <!-- Card 1 (IMG_7201_uaefxr) -->
             <article
-              class="project-card group bg-black/70 border border-brandLine/30 hover:border-brandGold rounded-xl overflow-hidden shadow-lg flex flex-col cursor-pointer anim-slide-up"
-              data-category="long-form"
-              onclick="openWorkModal('How I Survived 100 Days in Hardcore Minecraft', 'LONG-FORM GAMING', '1.4M views', '24:18', '88% Retention')">
-              <div class="relative aspect-video w-full overflow-hidden bg-gradient-to-br from-[#1f1606] via-[#0d0d10] to-black">
-                <img alt="Hardcore Minecraft cinematic dark gaming edit"
+              class="project-card group bg-black/70 border border-brandLine/30 hover:border-brandGold rounded-2xl overflow-hidden shadow-lg flex flex-col cursor-pointer anim-slide-up"
+              data-category="hooks"
+              onclick="openWorkModal('IMG_7201_uaefxr', 'AX Shoots Reel Showcase 01', 'VIRAL HOOKS • IG REEL', 'High-Retention Hook & Kinetic Pacing')">
+              <div class="relative aspect-[9/16] w-full overflow-hidden bg-gradient-to-br from-[#1f1606] via-[#0d0d10] to-black">
+                <img alt="AX Shoots Reel 01 thumbnail" loading="lazy"
                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   onerror="this.style.display='none'"
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuDr6lJ-juMC6ju6w2kjdFefHenRQS9kBmsTADUi8CFfjE0S8EL36X5GwFkjCTkSfGtxzhI9qdsbwBgqXcWHZyIyrrGU1PuLUwAqllYKiZvCPPpRce4jQ23k7b9GfKJTB2dgyk1LiHDr9BHq9pGVaqJYgK8unDbOLp-ShOJMqh1ys4o4qUxVDXDa46ayiHUKeGCgn8lkBwlYvsYbBgT3kJOP6M-Pi0fwrFeC2ybJY2Y" />
-                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent"></div>
+                  src="https://res.cloudinary.com/dekwcqwij/video/upload/so_0,w_720,q_auto,f_jpg/IMG_7201_uaefxr.jpg" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/25 to-black/40"></div>
                 <div class="absolute inset-0 flex items-center justify-center">
                   <div class="w-14 h-14 rounded-full bg-gradient-to-r from-brandGold to-brandAmber text-brandBlack flex items-center justify-center shadow-[0_0_25px_rgba(255,184,0,0.6)] group-hover:scale-110 transition-transform duration-300">
                     <span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">play_arrow</span>
                   </div>
                 </div>
-                <span class="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded bg-black/90 border border-brandLine/40 font-mono text-xs text-brandSilver">24:18</span>
+                <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-black/85 border border-brandGold/40 font-mono text-[11px] font-bold text-brandGold">REEL 01</span>
+                <span class="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded bg-black/90 border border-brandLine/40 font-mono text-[11px] text-brandSilver">4K 60FPS</span>
               </div>
-              <div class="p-5 flex flex-col gap-2 flex-1 justify-between">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="font-mono text-[11px] font-bold uppercase text-brandGold tracking-wider">LONG-FORM GAMING</span>
-                  <span class="font-mono text-xs text-brandSmoke flex items-center gap-1">
-                    <span class="material-symbols-outlined text-[15px] text-brandGold" aria-hidden="true">visibility</span>1.4M views
-                  </span>
-                </div>
-                <h2 class="text-lg font-bold text-brandSilver group-hover:text-brandGold transition-colors line-clamp-2">
-                  How I Survived 100 Days in Hardcore Minecraft
+              <div class="p-4 flex flex-col gap-1.5 flex-1 justify-between">
+                <span class="font-mono text-[11px] font-bold uppercase text-brandGold tracking-wider">VIRAL HOOKS</span>
+                <h2 class="text-base font-bold text-brandSilver group-hover:text-brandGold transition-colors line-clamp-2">
+                  AX Shoots Reel Showcase 01
                 </h2>
               </div>
             </article>
 
-            <!-- Card 2 -->
+            <!-- Card 2 (IMG_7202_xxscku) -->
             <article
-              class="project-card group bg-black/70 border border-brandLine/30 hover:border-brandGold rounded-xl overflow-hidden shadow-lg flex flex-col cursor-pointer anim-slide-up delay-100"
-              data-category="tech"
-              onclick="openWorkModal('The Ultimate Desk Setup Tour 2024', 'TECH & AESTHETIC', '890K views', '14:02', '91% Retention')">
-              <div class="relative aspect-video w-full overflow-hidden bg-gradient-to-br from-[#1f1606] via-[#0d0d10] to-black">
-                <img alt="Minimalist dark desk setup with warm amber-gold LED backlighting"
+              class="project-card group bg-black/70 border border-brandLine/30 hover:border-brandGold rounded-2xl overflow-hidden shadow-lg flex flex-col cursor-pointer anim-slide-up delay-100"
+              data-category="hooks"
+              onclick="openWorkModal('IMG_7202_xxscku', 'AX Shoots Reel Showcase 02', 'KINETIC SFX • REEL CUT', 'Dynamic Transitions & Sound Design')">
+              <div class="relative aspect-[9/16] w-full overflow-hidden bg-gradient-to-br from-[#1f1606] via-[#0d0d10] to-black">
+                <img alt="AX Shoots Reel 02 thumbnail" loading="lazy"
                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   onerror="this.style.display='none'"
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZYMKfbeOPL6b8qoSW5sCSZ2uqMrHcgI6LsmPAVV_6bS4Tnpw92DiS5TWQH6PSgdspqHFfJ2laOWn7ohDu13FQHCDIBUx1We-7dEhJHvPXpd12wctlAbEUX2094Jsc7ER1tmEMW9kM5dHqr4dkB0Vf5onF1FJqcqJqW5S2ODcuZNFOXKmz6JhJ_PEfLQ1zU7aQxv1oMjMa0m-sCBD15CjqCdMly9lmVwoP6YpDbas" />
-                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent"></div>
+                  src="https://res.cloudinary.com/dekwcqwij/video/upload/so_0,w_720,q_auto,f_jpg/IMG_7202_xxscku.jpg" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/25 to-black/40"></div>
                 <div class="absolute inset-0 flex items-center justify-center">
                   <div class="w-14 h-14 rounded-full bg-gradient-to-r from-brandGold to-brandAmber text-brandBlack flex items-center justify-center shadow-[0_0_25px_rgba(255,184,0,0.6)] group-hover:scale-110 transition-transform duration-300">
                     <span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">play_arrow</span>
                   </div>
                 </div>
-                <span class="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded bg-black/90 border border-brandLine/40 font-mono text-xs text-brandSilver">14:02</span>
+                <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-black/85 border border-brandGold/40 font-mono text-[11px] font-bold text-brandGold">REEL 02</span>
+                <span class="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded bg-black/90 border border-brandLine/40 font-mono text-[11px] text-brandSilver">4K 60FPS</span>
               </div>
-              <div class="p-5 flex flex-col gap-2 flex-1 justify-between">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="font-mono text-[11px] font-bold uppercase text-brandGold tracking-wider">TECH &amp; AESTHETIC</span>
-                  <span class="font-mono text-xs text-brandSmoke flex items-center gap-1">
-                    <span class="material-symbols-outlined text-[15px] text-brandGold" aria-hidden="true">visibility</span>890K views
-                  </span>
-                </div>
-                <h2 class="text-lg font-bold text-brandSilver group-hover:text-brandGold transition-colors line-clamp-2">
-                  The Ultimate Desk Setup Tour 2024
+              <div class="p-4 flex flex-col gap-1.5 flex-1 justify-between">
+                <span class="font-mono text-[11px] font-bold uppercase text-brandGold tracking-wider">KINETIC SFX</span>
+                <h2 class="text-base font-bold text-brandSilver group-hover:text-brandGold transition-colors line-clamp-2">
+                  AX Shoots Reel Showcase 02
                 </h2>
               </div>
             </article>
 
-            <!-- Card 3 -->
+            <!-- Card 3 (IMG_7203_iyudzj) -->
             <article
-              class="project-card group bg-black/70 border border-brandLine/30 hover:border-brandGold rounded-xl overflow-hidden shadow-lg flex flex-col cursor-pointer anim-slide-up delay-200"
-              data-category="long-form"
-              onclick="openWorkModal('Editing a $100,000 MrBeast-Style Challenge', 'HIGH PACING', '2.1M views', '18:45', '93% Retention')">
-              <div class="relative aspect-video w-full overflow-hidden bg-gradient-to-br from-[#1f1606] via-[#0d0d10] to-black">
-                <img alt="High-energy warehouse challenge illuminated by amber-gold spotlights"
+              class="project-card group bg-black/70 border border-brandLine/30 hover:border-brandGold rounded-2xl overflow-hidden shadow-lg flex flex-col cursor-pointer anim-slide-up delay-200"
+              data-category="vfx"
+              onclick="openWorkModal('IMG_7203_iyudzj', 'AX Shoots Reel Showcase 03', 'VFX & GRADE', 'Color Grading, Speed Ramps & Rhythm')">
+              <div class="relative aspect-[9/16] w-full overflow-hidden bg-gradient-to-br from-[#1f1606] via-[#0d0d10] to-black">
+                <img alt="AX Shoots Reel 03 thumbnail" loading="lazy"
                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   onerror="this.style.display='none'"
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_zWSaE9Qz-NcRqXt-au2iGb2_ah8MYpDnEuAJCgkYitx4CG0tbA7B2HiCdCoNOq841Qn8oxJXCTLvxDeTCz73GgaITZzb3EiiMTV2M7nppbZl_d2rNl3HGZssnq4R-oHXKZJRRgMMuOzWBwKL2puNIiydFHK72o8nnfY7a_obrn-lYf7HE4YkdAZbQ_nAIhYWRs1XPE4VH0DvfdRbqFm6jwW7UD3tWccP8PxWg28" />
-                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent"></div>
+                  src="https://res.cloudinary.com/dekwcqwij/video/upload/so_0,w_720,q_auto,f_jpg/IMG_7203_iyudzj.jpg" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/25 to-black/40"></div>
                 <div class="absolute inset-0 flex items-center justify-center">
                   <div class="w-14 h-14 rounded-full bg-gradient-to-r from-brandGold to-brandAmber text-brandBlack flex items-center justify-center shadow-[0_0_25px_rgba(255,184,0,0.6)] group-hover:scale-110 transition-transform duration-300">
                     <span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">play_arrow</span>
                   </div>
                 </div>
-                <span class="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded bg-black/90 border border-brandLine/40 font-mono text-xs text-brandSilver">18:45</span>
+                <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-black/85 border border-brandGold/40 font-mono text-[11px] font-bold text-brandGold">REEL 03</span>
+                <span class="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded bg-black/90 border border-brandLine/40 font-mono text-[11px] text-brandSilver">4K 60FPS</span>
               </div>
-              <div class="p-5 flex flex-col gap-2 flex-1 justify-between">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="font-mono text-[11px] font-bold uppercase text-brandGold tracking-wider">HIGH PACING</span>
-                  <span class="font-mono text-xs text-brandSmoke flex items-center gap-1">
-                    <span class="material-symbols-outlined text-[15px] text-brandGold" aria-hidden="true">visibility</span>2.1M views
-                  </span>
-                </div>
-                <h2 class="text-lg font-bold text-brandSilver group-hover:text-brandGold transition-colors line-clamp-2">
-                  Editing a $100,000 MrBeast-Style Challenge
+              <div class="p-4 flex flex-col gap-1.5 flex-1 justify-between">
+                <span class="font-mono text-[11px] font-bold uppercase text-brandGold tracking-wider">VFX &amp; GRADE</span>
+                <h2 class="text-base font-bold text-brandSilver group-hover:text-brandGold transition-colors line-clamp-2">
+                  AX Shoots Reel Showcase 03
                 </h2>
               </div>
             </article>
 
-            <!-- Card 4 -->
+            <!-- Card 4 (IMG_6932_1_sowrcc) -->
             <article
-              class="project-card group bg-black/70 border border-brandLine/30 hover:border-brandGold rounded-xl overflow-hidden shadow-lg flex flex-col cursor-pointer anim-slide-up delay-200"
-              data-category="documentary"
-              onclick="openWorkModal(&quot;I Tried GaryVee's Schedule for 7 Days&quot;, 'DOCUMENTARY / VLOG', '640K views', '16:30', '89% Retention')">
-              <div class="relative aspect-video w-full overflow-hidden bg-gradient-to-br from-[#1f1606] via-[#0d0d10] to-black">
-                <img alt="New York City skyline silhouette at dawn with golden sunlight"
+              class="project-card group bg-black/70 border border-brandLine/30 hover:border-brandGold rounded-2xl overflow-hidden shadow-lg flex flex-col cursor-pointer anim-slide-up delay-300"
+              data-category="cinematic"
+              onclick="openWorkModal('IMG_6932_1_sowrcc', 'AX Shoots Reel Showcase 04', 'CINEMATIC CUTS', 'Cinematic Visual Storytelling & Cuts')">
+              <div class="relative aspect-[9/16] w-full overflow-hidden bg-gradient-to-br from-[#1f1606] via-[#0d0d10] to-black">
+                <img alt="AX Shoots Reel 04 thumbnail" loading="lazy"
                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   onerror="this.style.display='none'"
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuDp9jOItVZinW9xR__QqDYEInVgs3UEtzFjRrq5qv-VP3WUaKKFUajhWa9xwu40x6Q1dRWi7aeRP6vy5KasZfySN7JmRiRosu7yZiMVPTVnn_a6qVbVwVWJzhSKhKtFDi4MP1JfhAWjFI8GS8KnuPDxnPd-1mdMlg9WCGolRFw6z4waJStct_sXfALFpzJslPreF5dvymHO_dqWRM1T3YoZNF62GCsiLuwP9SOxn24" />
-                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent"></div>
+                  src="https://res.cloudinary.com/dekwcqwij/video/upload/so_0,w_720,q_auto,f_jpg/IMG_6932_1_sowrcc.jpg" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/25 to-black/40"></div>
                 <div class="absolute inset-0 flex items-center justify-center">
                   <div class="w-14 h-14 rounded-full bg-gradient-to-r from-brandGold to-brandAmber text-brandBlack flex items-center justify-center shadow-[0_0_25px_rgba(255,184,0,0.6)] group-hover:scale-110 transition-transform duration-300">
                     <span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">play_arrow</span>
                   </div>
                 </div>
-                <span class="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded bg-black/90 border border-brandLine/40 font-mono text-xs text-brandSilver">16:30</span>
+                <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-black/85 border border-brandGold/40 font-mono text-[11px] font-bold text-brandGold">REEL 04</span>
+                <span class="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded bg-black/90 border border-brandLine/40 font-mono text-[11px] text-brandSilver">4K 60FPS</span>
               </div>
-              <div class="p-5 flex flex-col gap-2 flex-1 justify-between">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="font-mono text-[11px] font-bold uppercase text-brandGold tracking-wider">DOCUMENTARY / VLOG</span>
-                  <span class="font-mono text-xs text-brandSmoke flex items-center gap-1">
-                    <span class="material-symbols-outlined text-[15px] text-brandGold" aria-hidden="true">visibility</span>640K views
-                  </span>
-                </div>
-                <h2 class="text-lg font-bold text-brandSilver group-hover:text-brandGold transition-colors line-clamp-2">
-                  I Tried GaryVee's Schedule for 7 Days
-                </h2>
-              </div>
-            </article>
-
-            <!-- Card 5 -->
-            <article
-              class="project-card group bg-black/70 border border-brandLine/30 hover:border-brandGold rounded-xl overflow-hidden shadow-lg flex flex-col cursor-pointer anim-slide-up delay-300"
-              data-category="shorts"
-              onclick="openWorkModal('Viral Hook Formula: 0 to 1M Subscribers in 90 Days', 'SHORTS / REEL', '4.8M views', '00:58', '96% Retention')">
-              <div class="relative aspect-video w-full overflow-hidden bg-gradient-to-br from-[#1f1606] via-[#0d0d10] to-black">
-                <img alt="Dynamic kinetic motion graphics with amber-gold light trails"
-                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  onerror="this.style.display='none'"
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkC5hwCE1VCrzW30VmT4V2LRJYj0M_vSKevcElknaHxtBlXxCpqevosxu0XW46L_tDvWhIqbL4sxDfuIDuXv-5n70mtYWa3V48LMDLvHF9u9PbnPKmiINN-FPwY6SfrYvMSfUtrQxore4ncKfTJcO6x3Gm3KaofD1ogHVkw02CyMsq5hKC3reFJQ-zvt0UU9cpj3-wsMehmJsdrhX72oXpUNP6uvVkncz5X-71aNQ" />
-                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent"></div>
-                <div class="absolute inset-0 flex items-center justify-center">
-                  <div class="w-14 h-14 rounded-full bg-gradient-to-r from-brandGold to-brandAmber text-brandBlack flex items-center justify-center shadow-[0_0_25px_rgba(255,184,0,0.6)] group-hover:scale-110 transition-transform duration-300">
-                    <span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">play_arrow</span>
-                  </div>
-                </div>
-                <span class="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded bg-black/90 border border-brandLine/40 font-mono text-xs text-brandSilver">00:58</span>
-              </div>
-              <div class="p-5 flex flex-col gap-2 flex-1 justify-between">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="font-mono text-[11px] font-bold uppercase text-brandGold tracking-wider">SHORTS / REEL</span>
-                  <span class="font-mono text-xs text-brandSmoke flex items-center gap-1">
-                    <span class="material-symbols-outlined text-[15px] text-brandGold" aria-hidden="true">visibility</span>4.8M views
-                  </span>
-                </div>
-                <h2 class="text-lg font-bold text-brandSilver group-hover:text-brandGold transition-colors line-clamp-2">
-                  Viral Hook Formula: 0 to 1M Subscribers in 90 Days
-                </h2>
-              </div>
-            </article>
-
-            <!-- Card 6 -->
-            <article
-              class="project-card group bg-black/70 border border-brandLine/30 hover:border-brandGold rounded-xl overflow-hidden shadow-lg flex flex-col cursor-pointer anim-slide-up delay-300"
-              data-category="tech"
-              onclick="openWorkModal(&quot;Inside the World's Most High-Tech Gym&quot;, 'CINEMATIC SHOWCASE', '720K views', '12:15', '90% Retention')">
-              <div class="relative aspect-video w-full overflow-hidden bg-gradient-to-br from-[#1f1606] via-[#0d0d10] to-black">
-                <img alt="Futuristic luxury dark gym interior with amber architectural lights"
-                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  onerror="this.style.display='none'"
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuASs2HMeTnuSPW_xKhjjUh2kYg54kBQcUFI8M-J5Z0MGPWYVbj1Ibg8xyegIyA_9zCLEAdtMrKpXaLyfA4SnNORXgrS_jAj2Yn-Bjb9WRpcJyZ95si6Qyja5QADRpH8EDKYEeWsnYzFebky9SBZvSJN-UGMSZU-7LwTPGat8Sq7TyiNaPUucWLx4UETgBj4glnXZ9ogM2xMRxVcFtQl34Zj9XrEXFjlutKk2VLMRas" />
-                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent"></div>
-                <div class="absolute inset-0 flex items-center justify-center">
-                  <div class="w-14 h-14 rounded-full bg-gradient-to-r from-brandGold to-brandAmber text-brandBlack flex items-center justify-center shadow-[0_0_25px_rgba(255,184,0,0.6)] group-hover:scale-110 transition-transform duration-300">
-                    <span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">play_arrow</span>
-                  </div>
-                </div>
-                <span class="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded bg-black/90 border border-brandLine/40 font-mono text-xs text-brandSilver">12:15</span>
-              </div>
-              <div class="p-5 flex flex-col gap-2 flex-1 justify-between">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="font-mono text-[11px] font-bold uppercase text-brandGold tracking-wider">CINEMATIC SHOWCASE</span>
-                  <span class="font-mono text-xs text-brandSmoke flex items-center gap-1">
-                    <span class="material-symbols-outlined text-[15px] text-brandGold" aria-hidden="true">visibility</span>720K views
-                  </span>
-                </div>
-                <h2 class="text-lg font-bold text-brandSilver group-hover:text-brandGold transition-colors line-clamp-2">
-                  Inside the World's Most High-Tech Gym
+              <div class="p-4 flex flex-col gap-1.5 flex-1 justify-between">
+                <span class="font-mono text-[11px] font-bold uppercase text-brandGold tracking-wider">CINEMATIC</span>
+                <h2 class="text-base font-bold text-brandSilver group-hover:text-brandGold transition-colors line-clamp-2">
+                  AX Shoots Reel Showcase 04
                 </h2>
               </div>
             </article>
@@ -451,7 +370,7 @@
               href="./work.html">
               <span>02 // Selected Work</span>
               <span class="font-mono text-xs font-bold bg-brandGold text-brandBlack px-2 py-0.5 rounded -skew-x-12 inline-block">
-                <span class="inline-block skew-x-12">06</span>
+                <span class="inline-block skew-x-12">04</span>
               </span>
             </a>
             <a class="drawer-nav-link flex items-center justify-between px-4 py-3 rounded-lg text-brandSmoke hover:text-brandSilver hover:bg-white/5 font-heading italic text-xl uppercase tracking-wider"
@@ -505,34 +424,35 @@
     </div>
   </dialog>
 
-  <!-- PROJECT PREVIEW MODAL -->
+  <!-- PROJECT PREVIEW MODAL (CLOUDINARY PLAYER) -->
   <div id="work-modal"
-    class="fixed inset-0 z-50 bg-black/90 backdrop-blur-xl flex items-center justify-center p-4 transition-all opacity-0 pointer-events-none duration-300">
-    <div class="relative w-full max-w-md bg-[#0e0e12] border border-brandGold/60 rounded-2xl overflow-hidden shadow-[0_0_50px_rgba(255,184,0,0.35)] p-6 space-y-5">
-      <div class="flex items-center justify-between">
-        <span id="modal-tag" class="px-3 py-1 rounded-full bg-brandGold/20 border border-brandGold/50 text-brandGold text-xs font-mono font-bold">PORTFOLIO</span>
+    class="fixed inset-0 z-50 bg-black/90 backdrop-blur-xl flex items-center justify-center p-3 sm:p-4 transition-all opacity-0 pointer-events-none duration-300">
+    <div class="relative w-full max-w-[min(92vw,390px)] h-[min(90svh,700px)] bg-[#0e0e12] border border-brandGold/60 rounded-3xl overflow-hidden shadow-[0_0_50px_rgba(255,184,0,0.35)] flex flex-col justify-between p-3.5 sm:p-4 gap-3">
+      <div class="flex items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="modal-tag" class="px-2.5 py-1 rounded-full bg-brandGold/20 border border-brandGold/50 text-brandGold text-[11px] font-mono font-bold shrink-0">PORTFOLIO</span>
+          <h3 id="modal-title" class="text-xs sm:text-sm font-bold text-brandSilver truncate">Project Title</h3>
+        </div>
         <button aria-label="Close Preview" onclick="closeWorkModal()"
-          class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-brandSilver hover:text-white flex items-center justify-center transition-colors cursor-pointer">
+          class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-brandSilver hover:text-white flex items-center justify-center transition-colors cursor-pointer shrink-0">
           <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
         </button>
       </div>
-      <div class="text-center space-y-2 py-4">
-        <div class="w-16 h-16 mx-auto rounded-full bg-brandGold text-brandBlack flex items-center justify-center shadow-[0_0_30px_rgba(255,184,0,0.8)]">
-          <span class="material-symbols-outlined text-[34px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">play_arrow</span>
-        </div>
-        <h3 id="modal-title" class="text-xl font-bold text-brandSilver pt-2">Project Title</h3>
-        <div class="flex items-center justify-center gap-3 text-xs font-mono text-brandSmoke">
-          <span id="modal-views" class="text-brandGold font-bold">1.4M views</span>
-          <span>•</span>
-          <span id="modal-duration">18:45</span>
-          <span>•</span>
-          <span id="modal-retention" class="text-brandSilver">92% Retention</span>
-        </div>
+      <div class="relative flex-1 w-full rounded-2xl overflow-hidden bg-black border border-brandLine/30">
+        <iframe
+          id="work-player-iframe"
+          title="AX Shoots Portfolio Video Player"
+          class="w-full h-full border-0"
+          allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
+          allowfullscreen></iframe>
       </div>
-      <a href="https://wa.me/919951016644" target="_blank" rel="noopener noreferrer"
-        class="btn-skew w-full py-3.5 bg-gradient-to-r from-brandGold to-brandAmber text-brandBlack font-heading italic uppercase text-base font-extrabold text-center block">
-        <span>Request Similar Edit (WhatsApp)</span>
-      </a>
+      <div class="space-y-2 shrink-0">
+        <div id="modal-subtitle" class="text-[11px] font-mono text-brandGold/90 text-center truncate">High-Retention Edit</div>
+        <a href="https://wa.me/919951016644" target="_blank" rel="noopener noreferrer" onclick="closeWorkModal()"
+          class="btn-skew w-full py-2.5 bg-gradient-to-r from-brandGold to-brandAmber text-brandBlack font-heading italic uppercase text-base font-extrabold text-center block">
+          <span>Request Similar Edit (WhatsApp)</span>
+        </a>
+      </div>
     </div>
   </div>
 
@@ -574,21 +494,23 @@
       });
     });
 
-    window.openWorkModal = function (title, tag, views, duration, retention) {
+    window.openWorkModal = function (publicId, title, tag, subtitle) {
       sfx.playReelOpen();
-      document.getElementById('modal-title').textContent = title;
-      document.getElementById('modal-tag').textContent = tag;
-      document.getElementById('modal-views').textContent = views;
-      document.getElementById('modal-duration').textContent = duration;
-      document.getElementById('modal-retention').textContent = retention;
       const modal = document.getElementById('work-modal');
+      const iframe = document.getElementById('work-player-iframe');
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-tag').textContent = tag || 'REEL';
+      document.getElementById('modal-subtitle').textContent = subtitle || '';
+      iframe.src = `https://player.cloudinary.com/embed/?cloud_name=dekwcqwij&public_id=${encodeURIComponent(publicId)}&autoplay=true`;
       modal.classList.remove('opacity-0', 'pointer-events-none');
     };
 
     window.closeWorkModal = function () {
       sfx.playClose();
       const modal = document.getElementById('work-modal');
+      const iframe = document.getElementById('work-player-iframe');
       modal.classList.add('opacity-0', 'pointer-events-none');
+      iframe.removeAttribute('src');
     };
 
     document.getElementById('work-modal').addEventListener('click', (e) => {
