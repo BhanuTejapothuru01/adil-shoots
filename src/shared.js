@@ -402,6 +402,45 @@ export function initLazyAndAutoplayVideos() {
   }
 }
 
+export function initGhostScrollAndHover() {
+  const ghostCards = document.querySelectorAll(
+    '.reel-item, .project-card, .service-card-interactive, .workflow-card'
+  );
+
+  // Subtle ethereal pointer mist aura tracking
+  ghostCards.forEach((card) => {
+    card.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch') return;
+      const rect = card.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * 100;
+      const y = ((e.clientY - rect.top) / rect.height) * 100;
+      card.style.setProperty('--mx', `${x.toFixed(1)}%`);
+      card.style.setProperty('--my', `${y.toFixed(1)}%`);
+    });
+  });
+
+  // IntersectionObserver scroll-glide fallback for browsers without native view() animation-timeline
+  const supportsViewTimeline = CSS.supports(
+    '(animation-timeline: view()) and (animation-range: entry)'
+  );
+  const allowsMotion = window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
+
+  if (!supportsViewTimeline && allowsMotion && ghostCards.length > 0) {
+    const thresholds = Array.from({ length: 21 }, (_, i) => i / 20);
+    const scrollObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const r = entry.intersectionRatio;
+          const clamped = Math.min(1, r / 0.35);
+          entry.target.style.opacity = String(0.25 + clamped * 0.75);
+        }
+      },
+      { threshold: thresholds }
+    );
+    ghostCards.forEach((el) => scrollObserver.observe(el));
+  }
+}
+
 export function bootstrapAXShoots(loaderStages) {
   initLoader(loaderStages);
 
@@ -409,6 +448,7 @@ export function bootstrapAXShoots(loaderStages) {
     bindInteractiveSFX();
     initNavigationDrawer();
     initLazyAndAutoplayVideos();
+    initGhostScrollAndHover();
   };
 
   if (document.readyState === 'loading') {

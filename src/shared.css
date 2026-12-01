@@ -285,24 +285,145 @@
 .delay-300 { animation-delay: 300ms; }
 .delay-400 { animation-delay: 400ms; }
 
-/* Project & Service Interactive Cards */
+/* =========================================================
+   CROSS-DOCUMENT GHOST VIEW TRANSITIONS & SCROLL ANIMATIONS
+   ========================================================= */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-old(root) {
+    animation: 0.36s cubic-bezier(0.22, 1, 0.36, 1) both ghostPageOut;
+  }
+
+  ::view-transition-new(root) {
+    animation: 0.42s cubic-bezier(0.22, 1, 0.36, 1) both ghostPageIn;
+  }
+
+  @keyframes ghostPageOut {
+    to {
+      opacity: 0;
+      transform: translateY(-14px) scale(0.99);
+    }
+  }
+
+  @keyframes ghostPageIn {
+    from {
+      opacity: 0;
+      transform: translateY(16px) scale(0.99);
+    }
+  }
+
+  /* Scroll-Driven Ghost Entry & Exit Glide on Cards & Headers */
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes ghost-scroll-glide {
+      entry 0% {
+        opacity: 0.12;
+        translate: 0 36px;
+        scale: 0.96;
+      }
+      entry 85%,
+      exit 15% {
+        opacity: 1;
+        translate: 0 0;
+        scale: 1;
+      }
+      exit 100% {
+        opacity: 0.3;
+        translate: 0 -20px;
+        scale: 0.98;
+      }
+    }
+
+    .reel-item,
+    .project-card,
+    .service-card-interactive,
+    .workflow-card,
+    section .mb-12,
+    section .mb-10 {
+      animation: ghost-scroll-glide auto linear both;
+      animation-timeline: view();
+    }
+  }
+
+  /* Glowing Top Scroll Progress Mist Thread */
+  @supports (animation-timeline: scroll()) {
+    header::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #FF8A00, #FFB800, #EDEDF1);
+      transform-origin: left center;
+      transform: scaleX(0);
+      animation: scrollProgressThread linear both;
+      animation-timeline: scroll(root);
+      pointer-events: none;
+    }
+
+    @keyframes scrollProgressThread {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+  }
+}
+
+/* Ghost Nav Links & Pills Float */
+.nav-link,
+.filter-btn {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease, background-color 0.25s ease, box-shadow 0.35s ease, border-color 0.25s ease;
+}
+
+.nav-link:hover,
+.filter-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5), 0 0 18px rgba(255, 184, 0, 0.25);
+}
+
+/* Project, Service & Workflow Cards — Weightless Ghost Hover + Mist Aura */
 .project-card,
 .service-card-interactive,
 .workflow-card {
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.3s ease, background-color 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, background-color 0.35s ease;
+}
+
+.reel-item::before,
+.project-card::before,
+.service-card-interactive::before,
+.workflow-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 184, 0, 0.16), transparent 68%);
+  opacity: 0;
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 4;
+}
+
+.reel-item:hover::before,
+.project-card:hover::before,
+.service-card-interactive:hover::before,
+.workflow-card:hover::before {
+  opacity: 1;
 }
 
 .project-card:hover,
 .service-card-interactive:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 18px 36px -8px rgba(0, 0, 0, 0.7), 0 0 24px -2px rgba(255, 184, 0, 0.3);
+  transform: translateY(-9px) scale(1.012);
+  box-shadow: 0 22px 44px -10px rgba(0, 0, 0, 0.8), 0 0 34px -2px rgba(255, 184, 0, 0.36);
 }
 
 .workflow-card:hover {
-  transform: translateY(-6px);
-  border-color: rgba(255, 184, 0, 0.7);
-  background-color: rgba(255, 184, 0, 0.05);
-  box-shadow: 0 0 30px rgba(255, 184, 0, 0.25), 0 10px 25px rgba(0, 0, 0, 0.6);
+  transform: translateY(-9px) scale(1.015);
+  border-color: rgba(255, 184, 0, 0.75);
+  background-color: rgba(255, 184, 0, 0.06);
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.75), 0 0 36px rgba(255, 184, 0, 0.32);
 }
 
 /* =========================================================
@@ -568,13 +689,20 @@ button:focus-visible {
     -webkit-text-fill-color: #FFB800;
   }
   .drawer-nav-link:hover,
+  .nav-link:hover,
+  .filter-btn:hover,
+  .btn-social:hover,
   .project-card:hover,
   .service-card-interactive:hover,
   .workflow-card:hover,
   .reel-item:hover {
     transform: none !important;
   }
-  .reel-item::after {
+  .reel-item::after,
+  .reel-item::before,
+  .project-card::before,
+  .service-card-interactive::before,
+  .workflow-card::before {
     display: none;
   }
 }
