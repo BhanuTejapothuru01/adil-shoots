@@ -24,7 +24,7 @@
 @media (max-width: 768px) {
   .bg-fixed-canvas img {
     object-fit: cover;
-    object-position: center 38%;
+    object-position: center 50%;
   }
 }
 
