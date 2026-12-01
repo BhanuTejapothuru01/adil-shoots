@@ -317,19 +317,16 @@
 
   /* Scroll-Driven Ghost Entry & Exit Glide on Cards & Headers */
   @supports ((animation-timeline: view()) and (animation-range: entry)) {
-    @keyframes ghost-scroll-glide {
-      entry 0% {
+    @keyframes ghost-scroll-enter {
+      from {
         opacity: 0.12;
         translate: 0 36px;
         scale: 0.96;
       }
-      entry 85%,
-      exit 15% {
-        opacity: 1;
-        translate: 0 0;
-        scale: 1;
-      }
-      exit 100% {
+    }
+
+    @keyframes ghost-scroll-exit {
+      to {
         opacity: 0.3;
         translate: 0 -20px;
         scale: 0.98;
@@ -342,8 +339,11 @@
     .workflow-card,
     section .mb-12,
     section .mb-10 {
-      animation: ghost-scroll-glide auto linear both;
+      animation:
+        ghost-scroll-enter auto linear backwards,
+        ghost-scroll-exit auto linear forwards;
       animation-timeline: view();
+      animation-range: entry 0% entry 85%, exit 15% exit 100%;
     }
   }
 
